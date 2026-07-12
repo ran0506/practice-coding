@@ -1,0 +1,40 @@
+Employee - id (p) , name, deptId (F)
+Department - id (P) and name
+
+// for particular dept name , we want emp data
+Select id,name from Employee e join Department d on e.deptId = d.id where d.name = '' ;
+
+
+
+
+
+
+Problem Statement: Design a system that can send notifications through various channels like SMS, Email, and Push notifications.
+The system should be extensible so that adding a new notification method (e.g., sending messages via a new social media platform) should be straightforward.
+Specific Requirements:
+Use the Observer pattern to manage subscriptions and notifications.
+Apply the Factory pattern to create objects of different notification classes based on the type of notification.
+Discuss the integration of external services like email servers or push notification services.
+
+
+ Interface Notification  - sendNotification()
+
+ SMS, Email, and Push implementing Notification  - these have sendNotification()
+
+
+ Subscriber class
+ methods :  addSubscriber()  removeSubscriber()
+ notify() - this will notify all channel/listener classes and call their update() method when any update comes
+
+ channel classes will have update() method
+
+
+ NotificationFactory
+ Notification notification;
+
+ it will have static method with notification type as a input
+ based on type it will create object
+ notification = specific object and return
+
+ later we can client class calling  or initiating the application
+
